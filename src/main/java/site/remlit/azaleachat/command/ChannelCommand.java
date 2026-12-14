@@ -6,6 +6,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.HolderLookup;
 import org.jetbrains.annotations.NotNull;
 import site.remlit.azaleachat.service.ChannelService;
 
@@ -29,9 +30,11 @@ public final class ChannelCommand {
 	}
 
 	public static int execute(@NotNull CommandContext<CommandSourceStack> command) {
+		HolderLookup.Provider registries = command.getSource().registryAccess();
+
 		if (!command.getSource().isPlayer()) {
 			command.getSource().sendSystemMessage(
-					c2mc(mm("<red>Only players can use this command"))
+					c2mc(mm("<red>Only players can use this command"), registries)
 			);
 			return 0;
 		}
@@ -40,7 +43,7 @@ public final class ChannelCommand {
 
 		if (Objects.isNull(name)) {
 			command.getSource().sendSystemMessage(
-					c2mc(mm("<red>Channel name required"))
+					c2mc(mm("<red>Channel name required"), registries)
 			);
 			return 0;
 		}
@@ -54,11 +57,11 @@ public final class ChannelCommand {
 			);
 
 			command.getSource().sendSystemMessage(
-					c2mc(mm("<dark_green>Switched to channel "+name))
+					c2mc(mm("<dark_green>Switched to channel "+name), registries)
 			);
 		} catch (IllegalArgumentException e) {
 			command.getSource().sendSystemMessage(
-					c2mc(mm("<red>"+e.getMessage()))
+					c2mc(mm("<red>"+e.getMessage()), registries)
 			);
 			return 0;
 		}

@@ -5,9 +5,9 @@ import net.luckperms.api.cacheddata.CachedMetaData;
 import net.luckperms.api.model.user.User;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.ServerChatEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.ServerChatEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 
 public final class ServerChatEventSubscriber {
 	public static void register() {
-		MinecraftForge.EVENT_BUS.register(new ServerChatEventSubscriber());
+		NeoForge.EVENT_BUS.register(new ServerChatEventSubscriber());
 	}
 
 	private static final @NotNull Logger LOGGER = LogUtils.getLogger();

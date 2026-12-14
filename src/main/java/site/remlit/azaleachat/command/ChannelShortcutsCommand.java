@@ -5,6 +5,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.HolderLookup;
 import org.jetbrains.annotations.NotNull;
 import site.remlit.azaleachat.service.ChannelService;
 
@@ -20,9 +21,11 @@ public final class ChannelShortcutsCommand {
 	}
 
 	public static int execute(@NotNull CommandContext<CommandSourceStack> command) {
+		HolderLookup.Provider registries = command.getSource().registryAccess();
+
 		if (!command.getSource().isPlayer()) {
 			command.getSource().sendSystemMessage(
-					c2mc(mm("<red>Only players can use this command"))
+					c2mc(mm("<red>Only players can use this command"), registries)
 			);
 			return 0;
 		}
@@ -33,13 +36,13 @@ public final class ChannelShortcutsCommand {
 		);
 
 		command.getSource().sendSystemMessage(
-				c2mc(mm("<dark_green>There are " + channels.size() + " available channel(s):"))
+				c2mc(mm("<dark_green>There are " + channels.size() + " available channel(s):"), registries)
 		);
 
 		for (String channel : channels) {
 			String shortcuts = String.join(" ", ChannelService.channelShortcuts.get(channel));
 			command.getSource().sendSystemMessage(
-					c2mc(mm("<green> " + channel + "<gray> " + shortcuts))
+					c2mc(mm("<green> " + channel + "<gray> " + shortcuts), registries)
 			);
 		}
 

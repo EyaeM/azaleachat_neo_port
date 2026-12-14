@@ -3,12 +3,13 @@ package site.remlit.azaleachat;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.logging.LogUtils;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import site.remlit.azaleachat.command.ChannelCommand;
@@ -24,9 +25,11 @@ public final class AzaleaChat {
 	public static final @NotNull String MODID = "azaleachat";
 	private static final @NotNull Logger LOGGER = LogUtils.getLogger();
 
+	public AzaleaChat(IEventBus modEventBus) {
+		ModConfigEventSubscriber.register(modEventBus);
+		ServerChatEventSubscriber.register();
 
-	public AzaleaChat() {
-		MinecraftForge.EVENT_BUS.register(this);
+		NeoForge.EVENT_BUS.register(this);
 	}
 
 
@@ -41,9 +44,6 @@ public final class AzaleaChat {
 		}
 
 		ChannelService.setupChannels();
-
-		ModConfigEventSubscriber.register();
-		ServerChatEventSubscriber.register();
 
 		LOGGER.info("Finished startup!");
 	}

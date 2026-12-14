@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import net.kyori.adventure.text.serializer.json.JSONComponentSerializer;
+import net.minecraft.core.HolderLookup;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -31,15 +32,17 @@ public final class ComponentService {
 	 * Create an Adventure Component to a Minecraft Component.
 	 *
 	 * @param component Adventure Component
+	 * @param registries Registry lookup
 	 *
 	 * @return Minecraft Component
 	 * */
 	public static @NotNull net.minecraft.network.chat.Component c2mc(
-			@NotNull Component component
+			@NotNull Component component,
+			@NotNull HolderLookup.Provider registries
 	) {
 		String rawJson = jsonComponentSerializer.serialize(component);
 		return Objects.requireNonNull(
-				net.minecraft.network.chat.Component.Serializer.fromJson(rawJson)
+				net.minecraft.network.chat.Component.Serializer.fromJson(rawJson, registries)
 		);
 	}
 
@@ -47,13 +50,15 @@ public final class ComponentService {
 	 * Create a Minecraft Component to an Adventure Component.
 	 *
 	 * @param component Minecraft Component
+	 * @param registries Registry lookup
 	 *
 	 * @return Adventure Component
 	 * */
 	public static @NotNull Component c2adv(
-			@NotNull net.minecraft.network.chat.Component component
+			@NotNull net.minecraft.network.chat.Component component,
+			@NotNull HolderLookup.Provider registries
 	) {
-		String rawJson = net.minecraft.network.chat.Component.Serializer.toJson(component);
+		String rawJson = net.minecraft.network.chat.Component.Serializer.toJson(component, registries);
 		return jsonComponentSerializer.deserialize(rawJson);
 	}
 

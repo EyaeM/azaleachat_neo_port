@@ -34,7 +34,7 @@ public final class ChatService {
 		boolean skipExpensiveLookup = ChannelService.channels.get(channel) == null;
 
 		Component finalMessage = ComponentService.c2mc(
-				ComponentService.mm(formatted.trim())
+				ComponentService.mm(formatted.trim()), sender.registryAccess()
 		);
 
 		LOGGER.info("[{}] {}", channel, finalMessage.getString());
