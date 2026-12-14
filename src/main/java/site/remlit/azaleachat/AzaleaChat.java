@@ -23,7 +23,7 @@ import site.remlit.azaleachat.subscriber.ServerChatEventSubscriber;
 public final class AzaleaChat {
 
 	public static final @NotNull String MODID = "azaleachat";
-	private static final @NotNull Logger LOGGER = LogUtils.getLogger();
+	public static final @NotNull Logger LOGGER = LogUtils.getLogger();
 
 	public AzaleaChat(IEventBus modEventBus) {
 		ModConfigEventSubscriber.register(modEventBus);

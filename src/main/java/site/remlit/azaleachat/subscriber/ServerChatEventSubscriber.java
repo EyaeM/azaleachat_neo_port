@@ -43,9 +43,7 @@ public final class ServerChatEventSubscriber {
 				message = message.replaceFirst(determinedChannel.usedChannelShortcut, "");
 
 			formatted = formatted
-					.replace("%name%", name)
-					.replace("%msg%", message);
-
+					.replace("%name%", name);
 
 			if (LuckPermsService.enabled && !Objects.isNull(LuckPermsService.api)) {
 				User lpUser = LuckPermsService.api.getUserManager()
@@ -87,6 +85,8 @@ public final class ServerChatEventSubscriber {
 			if (Objects.isNull(server)) return;
 
 			event.setCanceled(true);
+
+			formatted = formatted.replace("%msg%", message);
 
 			ChatService.sendMessage(
 					determinedChannel.channel,

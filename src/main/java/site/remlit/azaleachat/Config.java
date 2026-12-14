@@ -17,19 +17,15 @@ import java.util.Map;
 // jank config setup because the default forge one wasn't what i wanted.
 
 public final class Config {
-
 	private static final @NotNull Logger LOGGER = LogUtils.getLogger();
-
 
 	public static Map<String, String> formats;
 	public static Map<String, String> channels;
 	public static Map<String, List<String>> channelShortcuts;
 
-
 	private static final @NotNull Path configPath = Path.of("config/azaleachat.json");
 	private static final @NotNull Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 	private static @NotNull Configuration cfg = new Configuration();
-
 
 	@ApiStatus.Internal
 	public static void writeMemoryConfig() {
