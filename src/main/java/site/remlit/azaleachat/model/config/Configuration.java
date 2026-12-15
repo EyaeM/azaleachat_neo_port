@@ -11,8 +11,9 @@ public class Configuration {
 	 * Chat formats. Map key is channel, map value is format for that channel.
 	 * */
 	public Map<@NotNull String, @NotNull String> formats = Map.of(
+			"tab", "<white>%luckperms_prefix%%name%%luckperms_suffix%",
 			"global", "<gray>%luckperms_prefix%%name%%luckperms_suffix%<white>: <white>%luckperms_meta_chatcolor%%msg%",
-			"tab", "<white>%luckperms_prefix%%name%%luckperms_suffix%"
+			"staff", "<red>Staff <dark_gray>» <gray>%luckperms_prefix%%name%%luckperms_suffix%<white>: <white>%luckperms_meta_chatcolor%%msg%"
 	);
 
 	/**

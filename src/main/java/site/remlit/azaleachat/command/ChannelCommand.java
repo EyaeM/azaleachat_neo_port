@@ -49,16 +49,22 @@ public final class ChannelCommand {
 		}
 
 		try {
-			ChannelService.setPlayerChannel(
-					Objects.requireNonNull(
-							command.getSource().getPlayer()
-					),
-					name
-			);
+			if (ChannelService.canPlayerSee(name, command.getSource().getPlayer())) {
+				ChannelService.setPlayerChannel(
+						Objects.requireNonNull(
+								command.getSource().getPlayer()
+						),
+						name
+				);
 
-			command.getSource().sendSystemMessage(
-					c2mc(mm("<dark_green>Switched to channel "+name), registries)
-			);
+				command.getSource().sendSystemMessage(
+						c2mc(mm("<dark_green>Switched to channel " + name), registries)
+				);
+			} else {
+				command.getSource().sendSystemMessage(
+						c2mc(mm("<dark_red>You do not have access to this channel!"), registries)
+				);
+			}
 		} catch (IllegalArgumentException e) {
 			command.getSource().sendSystemMessage(
 					c2mc(mm("<red>"+e.getMessage()), registries)
