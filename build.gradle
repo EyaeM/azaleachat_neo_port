@@ -170,6 +170,8 @@ shadowJar {
     configurations = [project.configurations.shade]
 
     relocate 'net.kyori', 'site.remlit.azaleachat.lib.net.kyori'
+
+    mergeServiceFiles()
 }
 
 tasks.withType(JavaCompile).configureEach {
