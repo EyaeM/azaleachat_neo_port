@@ -15,6 +15,7 @@ import site.remlit.azaleachat.service.ComponentService;
 import site.remlit.azaleachat.service.LuckPermsService;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
@@ -35,6 +36,31 @@ public class PlayerEventSubscriber {
     }
 
     private static final @NotNull Pattern LUCKPERMS_META_PATTERN = Pattern.compile("%luckperms_meta_([a-zA-Z0-9]*)%");
+
+    private static final Map<String, String> L_TO_MINI = Map.ofEntries(
+            Map.entry("&0", "<black>"),
+            Map.entry("&1", "<dark_blue>"),
+            Map.entry("&2", "<dark_green>"),
+            Map.entry("&3", "<dark_aqua>"),
+            Map.entry("&4", "<dark_red>"),
+            Map.entry("&5", "<dark_purple>"),
+            Map.entry("&6", "<gold>"),
+            Map.entry("&7", "<gray>"),
+            Map.entry("&8", "<dark_gray>"),
+            Map.entry("&9", "<blue>"),
+            Map.entry("&a", "<green>"),
+            Map.entry("&b", "<aqua>"),
+            Map.entry("&c", "<red>"),
+            Map.entry("&d", "<light_purple>"),
+            Map.entry("&e", "<yellow>"),
+            Map.entry("&f", "<white>"),
+            Map.entry("&k", "<obfuscated>"),
+            Map.entry("&l", "<bold>"),
+            Map.entry("&m", "<strikethrough>"),
+            Map.entry("&n", "<underlined>"),
+            Map.entry("&o", "<italic>"),
+            Map.entry("&r", "<reset>")
+    );
 
     public static void reloadPlayerName(@NotNull ServerPlayer player, boolean refresh) {
         AzaleaChat.LOGGER.debug("Refreshing player name!");
@@ -85,6 +111,10 @@ public class PlayerEventSubscriber {
 
                 formatted = formatted.replace(metaMatch, metaValue);
             }
+        }
+
+        for (Map.Entry<String, String> entry : L_TO_MINI.entrySet()) {
+            formatted = formatted.replace(entry.getKey(), entry.getValue());
         }
 
         Component finalName = ComponentService.c2mc(

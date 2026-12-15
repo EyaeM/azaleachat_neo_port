@@ -109,7 +109,7 @@ configurations {
 }
 
 dependencies {
-    shade ('net.kyori:adventure-api:[5.1.1,)')
+    shade('net.kyori:adventure-api:[5.1.1,)')
     shade('net.kyori:adventure-text-minimessage:[5.1.1,)')
     shade('net.kyori:adventure-text-serializer-gson:[5.1.1,)') {
         exclude group: 'com.google.code.gson'
