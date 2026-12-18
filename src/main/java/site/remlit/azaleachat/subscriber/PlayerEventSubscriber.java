@@ -37,6 +37,13 @@ public class PlayerEventSubscriber {
 
     private static final @NotNull Pattern LUCKPERMS_META_PATTERN = Pattern.compile("%luckperms_meta_([a-zA-Z0-9]*)%");
 
+    //This sucks
+    private static final @NotNull Pattern UNDERLINE_LEGACY_PATTERN = Pattern.compile("__([^_]+)__");
+    private static final @NotNull Pattern STRIKE_LEGACY_PATTERN = Pattern.compile("~~([^~]+)~~");
+    private static final @NotNull Pattern OBF_LEGACY_PATTERN = Pattern.compile("~([^~]+)~");
+    private static final @NotNull Pattern BOLD_LEGACY_PATTERN = Pattern.compile("\\*\\*([^*]+)\\*\\*");
+    private static final @NotNull Pattern ITALIC_LEGACY_PATTERN = Pattern.compile("\\*([^*]+)\\*");
+
     private static final Map<String, String> L_TO_MINI = Map.ofEntries(
             Map.entry("&0", "<black>"),
             Map.entry("&1", "<dark_blue>"),
@@ -116,6 +123,12 @@ public class PlayerEventSubscriber {
         for (Map.Entry<String, String> entry : L_TO_MINI.entrySet()) {
             formatted = formatted.replace(entry.getKey(), entry.getValue());
         }
+
+        formatted = UNDERLINE_LEGACY_PATTERN.matcher(formatted).replaceAll("<u>$1</u>");
+        formatted = STRIKE_LEGACY_PATTERN.matcher(formatted).replaceAll("<st>$1</st>");
+        formatted = OBF_LEGACY_PATTERN.matcher(formatted).replaceAll("<obf>$1</obf>");
+        formatted = BOLD_LEGACY_PATTERN.matcher(formatted).replaceAll("<b>$1</b>");
+        formatted = ITALIC_LEGACY_PATTERN.matcher(formatted).replaceAll("<i>$1</i>");
 
         Component finalName = ComponentService.c2mc(
                 ComponentService.mm(formatted.trim()), player.registryAccess()
